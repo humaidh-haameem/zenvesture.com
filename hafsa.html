@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zenvesture Login</title>
+
+  <!-- Font Awesome + Your CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style/style-login.css">
+</head>
+<body>
+
+  <!-- Floating Background -->
+  <div class="floating-bg">
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+  </div>
+
+  <!-- Login Container -->
+  <div class="container">
+    <div class="header">
+      <div class="logo">Z</div>
+      <div class="brand-name">Zenvesture</div>
+      <div class="tagline">Welcome back! Please sign in to your account.</div>
+    </div>
+
+    <form id="loginForm">
+      <!-- Email -->
+      <div class="form-group">
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input type="email" id="email" class="form-input" placeholder="Email" required />
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="password" class="form-input" placeholder="Password" required minlength="6" />
+          <i class="fas fa-eye password-toggle" onclick="togglePassword()"></i>
+        </div>
+      </div>
+
+      <div class="forgot-password">
+        <a href="#" onclick="handleForgotPassword()">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="login-btn">
+        <span class="loading" style="display: none;"><i class="fas fa-spinner fa-spin"></i></span>
+        <span class="btn-text">Sign In</span>
+      </button>
+
+      <p id="error-message" style="color:red; margin-top:10px;"></p>
+    </form>
+  </div>
+
+  <!-- Supabase + Login Script -->
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js'
+
+    // Supabase config
+    const supabaseUrl = 'https://pmrhowhgvmneupgvaghc.supabase.co'
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcmhvd2hndm1uZXVwZ3ZhZ2hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQyODU4MTMsImV4cCI6MjA2OTg2MTgxM30.CUBFOOXgvxMcZG81CEZ0Lcevk9f8aETPxIonW8ynEK8'
+    const supabase = createClient(supabaseUrl, supabaseKey)
+
+    // Toggle password visibility
+    window.togglePassword = function () {
+      const passwordInput = document.getElementById('password')
+      const toggleIcon = document.querySelector('.password-toggle')
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text'
+        toggleIcon.classList.replace('fa-eye', 'fa-eye-slash')
+      } else {
+        passwordInput.type = 'password'
+        toggleIcon.classList.replace('fa-eye-slash', 'fa-eye')
+      }
+    }
+
+    // Forgot password placeholder
+    window.handleForgotPassword = function () {
+      alert('Forgot password functionality will be implemented later.')
+    }
+
+    // Login form handler
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault()
+
+      const email = document.getElementById('email').value.trim()
+      const password = document.getElementById('password').value.trim()
+      const loading = document.querySelector('.loading')
+      const btnText = document.querySelector('.btn-text')
+      const errorMsg = document.getElementById('error-message')
+
+      // Show loading
+      loading.style.display = 'inline-block'
+      btnText.textContent = 'Signing In...'
+      errorMsg.textContent = ''
+
+      // Attempt login
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      })
+
+      // Hide loading
+      loading.style.display = 'none'
+      btnText.textContent = 'Sign In'
+
+      if (error) {
+        errorMsg.textContent = error.message
+      } else {
+        // Redirect to dashboard.html
+        window.location.href = 'dashboard.html'
+      }
+    })
+  </script>
+
+  <!-- UI input focus effects -->
+  <script>
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('focus', function () {
+        this.parentElement.style.transform = 'translateY(-1px)'
+      })
+      input.addEventListener('blur', function () {
+        this.parentElement.style.transform = 'translateY(0)'
+      })
+      input.addEventListener('input', function () {
+        const icon = this.parentElement.querySelector('.input-icon')
+        if (this.validity.valid && this.value.length > 0) {
+          icon.style.color = 'rgba(76, 175, 80, 0.9)'
+        } else if (!this.validity.valid && this.value.length > 0) {
+          icon.style.color = 'rgba(244, 67, 54, 0.9)'
+        } else {
+          icon.style.color = 'rgba(255, 255, 255, 0.7)'
+        }
+      })
+    })
+    if (error) {
+  errorMsg.textContent = error.message
+} else {
+  // Save login session
+  localStorage.setItem('isLoggedIn', 'true')
+
+  // Redirect to dashboard
+  window.location.href = 'dashboard.html'
+}
+
+  </script>
+</body>
+</html>

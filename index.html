@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ZenVesture | Luxury Abayas & Shawls</title>
+    <meta name="description" content="Discover premium modest fashion with ZenVesture's elegant abayas and shawls collection. Quality craftsmanship meets modern design.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="style/style.css" />
+
+<!-- Favicon -->
+<link rel="icon" href="assets/top.png" type="image/png">
+    
+    
+</head>
+<body class="antialiased bg-white relative overflow-x-hidden">
+
+  <!-- Global Floating Decorative Elements -->
+  <div class="floating-wrapper pointer-events-none">
+    <div class="floating-dot" style="top:10%; left:5%; animation-delay: 0s;"></div>
+    <div class="floating-dot" style="top:25%; right:10%; animation-delay: 3s;"></div>
+    <div class="floating-shape" style="top:40%; left:15%; animation-delay: 6s;"></div>
+    <div class="floating-dot" style="top:60%; right:20%; animation-delay: 1s;"></div>
+    <div class="floating-shape" style="top:75%; left:10%; animation-delay: 5s;"></div>
+    <div class="floating-dot" style="top:90%; right:5%; animation-delay: 2s;"></div>
+  </div>
+
+
+
+  <!-- Navigation -->
+  <!-- Navigation -->
+<header class="fixed w-full bg-white bg-opacity-90 shadow-sm z-50 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+
+    <!-- Logo -->
+    <div class="flex items-center justify-start p-2">
+      <a href="#" class="flex items-center">
+        <img src="assets/logo2.png" alt="ZenVesture Logo" class="logo-stroke w-auto max-w-[150px] h-auto sm:max-w-[180px] md:max-w-[220px]">
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-8 text-lg md:text-xl font-semibold">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#shop" class="nav-link">Shop</a>
+      <a href="#collections" class="nav-link">Collections</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="md:hidden">
+      <button id="open-menu-button" class="text-gray-700">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden fixed inset-0 z-50 p-8 bg-white">
+  <div class="flex justify-between items-center mb-6">
+    <a href="#">
+      <img src="assets/logo2.png" alt="ZenVesture Logo" class="h-10">
+    </a>
+    <button id="close-menu-button" class="text-gray-700">
+      <i class="fas fa-times text-2xl"></i>
+    </button>
+  </div>
+  <nav class="flex flex-col space-y-6 text-lg">
+    <a href="#home" class="text-gray-700 hover:text-gray-900">Home</a>
+    <a href="#about" class="text-gray-700 hover:text-gray-900">About</a>
+    <a href="#shop" class="text-gray-700 hover:text-gray-900">Shop</a>
+    <a href="#collections" class="text-gray-700 hover:text-gray-900">Collections</a>
+    <a href="#contact" class="text-gray-700 hover:text-gray-900">Contact</a>
+  </nav>
+</div>
+
+  <!-- Hero Section -->
+<section id="heroSection" class="hero-section bg-cover bg-center min-h-screen relative flex items-center"
+         style="background-image: url('assets/bg2.png');">
+
+
+
+  <!-- 3D Animation Container (Initially Hidden) -->
+  <div id="three-container" class="absolute inset-0 z-0 opacity-100 pointer-events-auto transition-opacity duration-1000"></div>
+
+
+
+  <!-- Hero Content -->
+  <div class="hero-content px-6 md:px-16 relative z-10 w-full text-center">
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Headline -->
+    <div class="inline-block bg-black/50 backdrop-blur-sm rounded-lg px-6 py-4">
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white">
+        Discover the <span class="text-rose-400">new you</span>
+      </h1>
+    </div>
+
+    <!-- Subheading -->
+    <div class="inline-block bg-black/40 backdrop-blur-sm rounded-lg px-4 py-2">
+      <p class="text-lg md:text-xl text-white">
+        Timeless elegance. Modern modesty. The finest abayas and shawls crafted with care.
+      </p>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="inline-block bg-black/40 backdrop-blur-sm rounded-lg px-6 py-4">
+  <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="#shop" 
+       class="px-8 py-3 rounded-md text-white font-medium transition-all duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-105 hover:shadow-lg"
+       style="background-color: oklch(28.6% 0.066 53.813);">
+      Shop Abayas
+    </a>
+    <a href="#collections" 
+       class="px-8 py-3 rounded-md text-white font-medium transition-all duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-105 hover:shadow-lg"
+       style="background-color: oklch(28.6% 0.066 53.813);">
+      Explore Collection
+    </a>
+  </div>
+</div>
+
+    <!-- Down Icon -->
+    <div class="absolute bottom-8 left-0 right-0 flex justify-center">
+      <a href="#about" class="text-white hover:text-gray-200 animate-bounce">
+        <i class="fas fa-chevron-down text-xl"></i>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+</section>
+
+
+
+    <!-- About Section -->
+<section id="about" class="py-20 bg-[#FFFFF0]">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Left Column: Content (fade from left) -->
+    <div class="space-y-6" data-aos="fade-right">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">
+        Welcome to ZenVesture
+      </h2>
+      <p class="text-gray-700 text-lg leading-relaxed">
+        Where modest fashion meets modern elegance. We craft abayas and shawls with care, offering quality, simplicity, and timeless design.
+      </p>
+      <p class="text-gray-700 text-lg leading-relaxed">
+        Our brand reflects confidence, grace, and individuality — one elegant piece at a time. Each garment is designed to empower while honoring tradition.
+      </p>
+      <div class="flex gap-6">
+        <div class="group bg-white p-6 shadow-lg rounded-md transition-transform transform hover:-translate-y-1 hover:shadow-xl">
+          <h4 class="font-semibold mb-2" style="color: oklch(28.6% 0.066 53.813);">Ethically Made</h4>
+          <p class="text-gray-600 text-sm">Handcrafted with sustainable materials</p>
+        </div>
+        <div class="group bg-white p-6 shadow-lg rounded-md transition-transform transform hover:-translate-y-1 hover:shadow-xl">
+          <h4 class="font-semibold mb-2" style="color: oklch(28.6% 0.066 53.813);">Global Shipping</h4>
+          <p class="text-gray-600 text-sm">Delivered worldwide with care</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Image -->
+    <div class="relative" data-aos="fade-left">
+      <img src="assets/bg3.png" alt="ZenVesture Abaya" class="w-full h-auto rounded-md shadow-xl transform hover:scale-105 transition duration-500 ease-in-out">
+      <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-rose-100 opacity-50 rounded-full z-0 animate-pulse"></div>
+    </div>
+
+  </div>
+</section>
+
+            
+            <div class="horizontal-scroll-panel bg-stone-100">
+  <div class="max-w-4xl mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center gap-12">
+
+    <!-- Image with fade-left animation -->
+    <div class="w-full md:w-1/2 relative floating-element order-2 md:order-1">
+      <img src="assets/hab1.jpg" 
+     alt="ZenVesture craftsmanship" 
+     class="w-full h-auto rounded-sm shadow-lg md:scale-200 transition-transform duration-500 ease-in-out">
+
+      <div class="absolute -top-6 -left-6 w-32 h-32 bg-amber-100 opacity-50 -z-10"></div>
+    </div>
+
+    <!-- Text content with fade-right animation -->
+    <div class="w-full md:w-1/2 order-1 md:order-2">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">Our Craftsmanship</h2>
+      <p class="text-gray-600 mb-6 text-lg leading-relaxed">
+        Each ZenVesture piece is carefully handcrafted by skilled artisans who have perfected their craft over generations.
+      </p>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-start">
+          <span class="bg-rose-100 text-rose-800 p-1 rounded-full mr-3">
+            <i class="fas fa-check text-xs"></i>
+          </span>
+          <span class="text-gray-600">100% premium fabrics</span>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-rose-100 text-rose-800 p-1 rounded-full mr-3">
+            <i class="fas fa-check text-xs"></i>
+          </span>
+          <span class="text-gray-600">Hand-finished details</span>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-rose-100 text-rose-800 p-1 rounded-full mr-3">
+            <i class="fas fa-check text-xs"></i>
+          </span>
+          <span class="text-gray-600">Ethically sourced materials</span>
+        </li>
+        <li class="flex items-start">
+          <span class="bg-rose-100 text-rose-800 p-1 rounded-full mr-3">
+            <i class="fas fa-check text-xs"></i>
+          </span>
+          <span class="text-gray-600">Fair trade certified</span>
+        </li>
+      </ul>
+      <a href="#shop" class="inline-block px-6 py-3 border-2 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white transition duration-300 font-medium">
+        Discover Our Abayas
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<br>
+<br>
+<div class="bg-rose-50 py-6 overflow-hidden relative border-t border-b border-rose-200">
+  <div class="relative">
+    <div id="bannerMarquee" class="whitespace-nowrap animate-marquee flex items-center gap-12">
+      <span class="text-3xl md:text-5xl font-extrabold text-rose-600 italic tracking-wide select-none drop-shadow-md"></span>
+      <span class="text-3xl md:text-5xl font-extrabold text-rose-600 italic tracking-wide select-none drop-shadow-md"></span>
+    </div>
+  </div>
+</div>
+
+
+
+
+    <!-- Shop Section -->
+   <section id="shop" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">Our Collection</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        Designed for comfort, crafted for beauty. Our timeless pieces are made to last.
+      </p>
+    </div>
+
+    <!-- Category Filter -->
+ <div class="flex justify-center mb-12 flex-wrap gap-3">
+  <button class="category-btn active px-5 py-2 rounded-full text-white font-medium transition" onclick="loadProducts('all')">All</button>
+  <button class="category-btn px-5 py-2 rounded-full border font-medium transition" onclick="loadProducts('abayas')">Abayas</button>
+  <button class="category-btn px-5 py-2 rounded-full border font-medium transition" onclick="loadProducts('shawls')">Shawls</button>
+  <button class="category-btn px-5 py-2 rounded-full border font-medium transition" onclick="loadProducts('new arrivals')">New Arrivals</button>
+  <button class="category-btn px-5 py-2 rounded-full border font-medium transition" onclick="loadProducts('best sellers')">Best Sellers</button>
+</div>
+
+
+
+    <!-- Products Grid -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+
+      <!-- Products will be inserted here by JS -->
+    </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Size Guide Section -->
+    <section class="py-16 bg-stone-50"  data-aos-duration="800">
+  <div class="max-w-4xl mx-auto px-6">
+    
+    <!-- Title and Intro -->
+    <div class="text-center mb-12" data-aos="fade-down" data-aos-duration="800">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">Size Guide</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        We recommend sizing based on length first, then checking bust and sleeve for comfort — especially for loose-fitting styles.
+      </p>
+    </div>
+    
+    <!-- Corrected Abaya Size Table -->
+<div class="overflow-x-auto" data-aos="fade-left" data-aos-duration="800">
+  <table class="w-full bg-white shadow-sm text-sm md:text-base">
+    <thead>
+      <tr class="bg-gray-800 text-white">
+        <th class="py-3 px-4 text-left">Size</th>
+        <th class="py-3 px-4 text-center">Bust Size</th>
+        <th class="py-3 px-4 text-center">Waist Size</th>
+        <th class="py-3 px-4 text-center">Shoulder</th>
+        <th class="py-3 px-4 text-center">Sleeve Length</th>
+        <th class="py-3 px-4 text-center">Abaya Length</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-gray-200">
+        <td class="py-4 px-4">S</td>
+        <td class="py-4 px-4 text-center">32’’</td>
+        <td class="py-4 px-4 text-center">30’’</td>
+        <td class="py-4 px-4 text-center">14’’</td>
+        <td class="py-4 px-4 text-center">20’’</td>
+        <td class="py-4 px-4 text-center">50’’</td>
+      </tr>
+      <tr class="border-b border-gray-200">
+        <td class="py-4 px-4">M</td>
+        <td class="py-4 px-4 text-center">34’’</td>
+        <td class="py-4 px-4 text-center">32’’</td>
+        <td class="py-4 px-4 text-center">14.5’’</td>
+        <td class="py-4 px-4 text-center">20’’</td>
+        <td class="py-4 px-4 text-center">52’’</td>
+      </tr>
+      <tr class="border-b border-gray-200">
+        <td class="py-4 px-4">L</td>
+        <td class="py-4 px-4 text-center">36’’</td>
+        <td class="py-4 px-4 text-center">34’’</td>
+        <td class="py-4 px-4 text-center">15’’</td>
+        <td class="py-4 px-4 text-center">21’’</td>
+        <td class="py-4 px-4 text-center">54’’</td>
+      </tr>
+      <tr class="border-b border-gray-200">
+        <td class="py-4 px-4">XL</td>
+        <td class="py-4 px-4 text-center">38’’-40’’</td>
+        <td class="py-4 px-4 text-center">36’’-38’’</td>
+        <td class="py-4 px-4 text-center">16’’</td>
+        <td class="py-4 px-4 text-center">22’’</td>
+        <td class="py-4 px-4 text-center">56’’</td>
+      </tr>
+      <tr>
+        <td class="py-4 px-4">2XL</td>
+        <td class="py-4 px-4 text-center">42’’-44’’</td>
+        <td class="py-4 px-4 text-center">40’’-42’’</td>
+        <td class="py-4 px-4 text-center">17’’</td>
+        <td class="py-4 px-4 text-center">23’’</td>
+        <td class="py-4 px-4 text-center">58’’</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="mt-3 text-gray-700 italic text-sm">* How to Choose Your Size</p>
+</div>
+
+    
+    <!-- Measuring Guide -->
+    <div class="mt-8 bg-white p-6 shadow-sm" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+      <h4 class="font-bold text-gray-800 mb-3">Measuring Guide</h4>
+      <div class="flex flex-wrap -mx-3">
+        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+          <div class="size-guide relative px-3 py-2">
+            <span class="text-rose-500 cursor-pointer"><i class="fas fa-ruler mr-2"></i>Bust</span>
+            <div class="size-tooltip absolute left-0 mt-2 w-64 bg-white p-4 shadow-lg z-10">
+              <p class="text-sm text-gray-700">Measure around the fullest part of your bust, keeping the tape measure parallel to the floor.</p>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+          <div class="size-guide relative px-3 py-2">
+            <span class="text-rose-500 cursor-pointer"><i class="fas fa-ruler mr-2"></i>Waist</span>
+            <div class="size-tooltip absolute left-0 mt-2 w-64 bg-white p-4 shadow-lg z-10">
+              <p class="text-sm text-gray-700">Measure around the smallest part of your natural waistline, keeping the tape measure parallel to the floor.</p>
+            </div>
+          </div>
+        </div>
+        <div class="w-full md:w-1/3 px-3">
+          <div class="size-guide relative px-3 py-2">
+            <span class="text-rose-500 cursor-pointer"><i class="fas fa-ruler mr-2"></i>Sleeve</span>
+            <div class="size-tooltip absolute left-0 mt-2 w-64 bg-white p-4 shadow-lg z-10">
+              <p class="text-sm text-gray-700">Measure from the center back of the neck, over the shoulder, and down to the wrist.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Note Section -->
+    <div class="mt-8 bg-white p-6 shadow-sm" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+      <h4 class="font-bold text-gray-800 mb-3">Note</h4>
+      <p class="text-gray-600">
+        All sales are final. No return, no exchange due to hygiene and product nature. Contact us before ordering if unsure.
+      </p>
+    </div>
+    
+  </div>
+</section>
+
+
+    <!-- Collections Section -->
+    <section id="collections" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">Collections</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover our seasonal collections and limited edition pieces</p>
+        </div>
+        
+        <div class="relative" id="collections-slider">
+            <div class="relative h-96 md:h-[500px] overflow-hidden">
+                <!-- Collection 1 -->
+                <div class="absolute inset-0 transition-opacity duration-500 opacity-100 flex" data-slide>
+                    <div class="w-1/2 h-full bg-cover bg-center" style="background-image: url('assets/hab3.webp')"></div>
+
+                    <div class="w-1/2 bg-gray-50 p-12 flex flex-col justify-center">
+                        <span class="text-rose-500 font-medium mb-3">NEW COLLECTION</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Spring Elegance</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Lightweight fabrics and delicate embroideries characterize our spring line. Inspired by the blooming season, featuring soft pastels and flowing silhouettes.
+                        </p>
+                        <a href="#" class="self-start px-6 py-3 border-2 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white transition duration-300 font-medium">
+                            Shop the Collection
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Collection 2 -->
+                <div class="absolute inset-0 transition-opacity duration-500 opacity-0 flex" data-slide>
+                    <div class="w-1/2 h-full bg-cover bg-center" style="background-image: url('assets/hab4.webp')"></div>
+                    <div class="w-1/2 bg-gray-50 p-12 flex flex-col justify-center">
+                        <span class="text-rose-500 font-medium mb-3">BEST SELLER</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Timeless Classics</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Our signature collection featuring versatile pieces that transcend seasons. Designed for everyday elegance and comfort, with premium fabrics and timeless designs.
+                        </p>
+                        <a href="#" class="self-start px-6 py-3 border-2 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white transition duration-300 font-medium">
+                            Shop the Collection
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Collection 3 -->
+                <div class="absolute inset-0 transition-opacity duration-500 opacity-0 flex" data-slide>
+                    <div class="w-1/2 h-full bg-cover bg-center" style="background-image: url('assets/hab5.webp')"></div>
+                    <div class="w-1/2 bg-gray-50 p-12 flex flex-col justify-center">
+                        <span class="text-rose-500 font-medium mb-3">LIMITED EDITION</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Evening Luxe</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Special occasion abayas and shawls with intricate detailing, luxurious fabrics and sophisticated designs. Perfect for weddings, celebrations and formal events.
+                        </p>
+                        <a href="#" class="self-start px-6 py-3 border-2 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white transition duration-300 font-medium">
+                            Shop the Collection
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slider Controls -->
+            <button id="prev-slide" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                <i class="fas fa-chevron-left text-gray-800"></i>
+            </button>
+            <button id="next-slide" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white p-2 rounded-full shadow-md hover:bg-gray-100">
+                <i class="fas fa-chevron-right text-gray-800"></i>
+            </button>
+            
+            <!-- Slider Indicators -->
+            <div class="absolute bottom-8 left-0 right-0 flex justify-center gap-2">
+                <button class="w-3 h-3 rounded-full bg-gray-300 slide-indicator active"></button>
+                <button class="w-3 h-3 rounded-full bg-gray-300 slide-indicator"></button>
+                <button class="w-3 h-3 rounded-full bg-gray-300 slide-indicator"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6" style="color: #8B4513;">Get In Touch</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">We'd love to hear from you. Contact us with any questions or inquiries.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="w-full md:w-1/2">
+                    <!-- Map -->
+                    <div class="h-96 bg-gray-200 mb-8 relative overflow-hidden">
+                        <!-- This would be replaced with Leaflet.js map in a real implementation -->
+                        <div class="relative w-full h-[450px]">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2826.0382952841624!2d79.88634187499665!3d6.940786393059269!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwNTYnMjYuOCJOIDc5wrA1MycyMC4xIkU!5e1!3m2!1sen!2slk!4v1752659038949!5m2!1sen!2slk" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    class="absolute inset-0 w-full h-full">
+  </iframe>
+</div>
+
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-rose-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Our Store</h4>
+                                <p class="text-gray-600">31/91 Avissawella Road, Wellampitiya, Colombo, Sri Lanka</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-rose-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Call Us</h4>
+                                <a href="tel:+94763572475" class="text-gray-600 hover:text-rose-600">+94 763 572 475</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-rose-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-rose-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Email Us</h4>
+                                <a href="mailto:zenvesture.lk@gmail.com" class="text-gray-600 hover:text-rose-600">zenvesture.lk@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <a href="https://wa.me/94763572475" class="whatsapp-btn inline-flex items-center px-6 py-3 bg-gray-800 text-white rounded-sm hover:shadow-lg">
+                                <i class="fab fa-whatsapp text-xl mr-2"></i>
+                                Chat on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form Section -->
+<div class="w-full md:w-1/2">
+    <form id="contact-form" class="bg-white p-8 shadow-sm" onsubmit="sendWhatsAppMessage(event)">
+        <div class="mb-6">
+            <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent" required>
+        </div>
+        
+        <div class="mb-6">
+            <label for="location" class="block text-gray-700 font-medium mb-2">Location</label>
+            <input type="text" id="location" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent" required>
+        </div>
+        
+        <div class="mb-6">
+            <label for="subject" class="block text-gray-700 font-medium mb-2">Subject</label>
+            <select id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Order Question">Order Question</option>
+                <option value="Returns">Returns</option>
+                <option value="Feedback">Feedback</option>
+            </select>
+        </div>
+        
+        <div class="mb-6">
+            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+            <textarea id="message" rows="6" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent" required></textarea>
+        </div>
+        
+        <button type="submit" class="w-full bg-gray-800 text-white py-3 px-6 rounded-sm hover:bg-gray-900 transition duration-300 font-medium">
+            Send Message
+        </button>
+        
+        <div id="form-message" class="mt-4 hidden px-4 py-3 rounded-sm"></div>
+    </form>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ----------  CSS  ---------- -->
+<style>
+/* --- Root variables --- */
+:root{
+  --brand:#8B4513;
+  --ease-spring: cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+/* --- Global resets --- */
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* --- Accordion shell --- */
+.accordion{
+  border:1px solid #e5e7eb;
+  border-radius:.5rem;
+  overflow:hidden;
+  transition:border-color .3s;
+}
+.accordion:hover{border-color:var(--brand)}
+
+/* --- Toggle button --- */
+.accordion-toggle{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.5rem 1.5rem;
+  font-size:1.125rem;
+  font-weight:600;
+  color:#111827;
+  background:#fff;
+  border:none;
+  cursor:pointer;
+  transition:background .3s;
+}
+.accordion-toggle:hover{background:#fef7f0}
+
+/* --- Chevron icon --- */
+.accordion-toggle .chevron{
+  width:1.25rem;
+  height:1.25rem;
+  transition:transform .5s var(--ease-spring);
+  transform-style:preserve-3d;
+}
+.accordion.open .chevron{transform:rotate(90deg)}
+
+/* --- Collapsible content --- */
+.accordion-content{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .5s var(--ease-spring);
+}
+.accordion.open .accordion-content{max-height:50rem}
+
+/* --- Inner text --- */
+.accordion-body{
+  padding:0 1.5rem 1.5rem;
+  color:#4b5563;
+  line-height:1.6;
+}
+</style>
+
+<!-- ----------  HTML  ---------- -->
+<section class="py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color:var(--brand)">Frequently Asked Questions</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">
+        Find answers to common questions about our products, ordering process, and shipping.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <!-- FAQ 1 -->
+      <div class="accordion">
+        <button class="accordion-toggle">
+          <span>How do I determine my size?</span>
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <p class="mb-3">Please refer to our detailed size guide above. Measure yourself and compare to our chart. When in doubt, size up for comfort, especially on relaxed fits.</p>
+            <p>Need help? Our customer-service team is happy to give personalised advice.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="accordion">
+        <button class="accordion-toggle">
+          <span>What is your shipping policy?</span>
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <p class="mb-3">We ship worldwide:</p>
+            <ul class="list-disc list-inside space-y-1 mb-3">
+              <li><strong>Standard:</strong> 5-10 business days, free over $100</li>
+              <li><strong>Express:</strong> 2-5 business days, extra fee</li>
+            </ul>
+            <p>Orders leave our studio in 1-2 business days. Full tracking is provided.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="accordion">
+        <button class="accordion-toggle">
+          <span>Do you offer returns or exchanges?</span>
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <p class="mb-3">For hygiene reasons, we accept returns only if the item is defective or not as described.</p>
+            <p>Contact us within 7 days of delivery with photos, and we’ll make it right.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="accordion">
+        <button class="accordion-toggle">
+          <span>What payment methods do you accept?</span>
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <ul class="list-disc list-inside space-y-1">
+              <li>Visa, Mastercard, Amex</li>
+              <li>PayPal</li>
+              <li>Bank transfers (wholesale)</li>
+              <li>Cash on delivery (selected regions)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="accordion">
+        <button class="accordion-toggle">
+          <span>How should I care for my garment?</span>
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <div class="accordion-content">
+          <div class="accordion-body">
+            <ul class="list-disc list-inside space-y-1 mb-3">
+              <li>Machine-wash cold, gentle cycle</li>
+              <li>Use mild detergent</li>
+              <li>Hang dry or lay flat, avoid direct sun</li>
+              <li>Low-heat iron if needed</li>
+            </ul>
+            <p>Each piece comes with a detailed care card.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+<!-- ----------  JavaScript  ---------- -->
+<script>
+document.querySelectorAll('.accordion-toggle').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const acc = btn.parentElement;
+    const isOpen = acc.classList.contains('open');
+    document.querySelectorAll('.accordion').forEach(a=>a.classList.remove('open'));
+    if(!isOpen) acc.classList.add('open');
+  });
+});
+</script>
+
+    <div class="mt-12 text-center">
+      <p class="text-gray-600 mb-4">Still have questions? We’re happy to help.</p>
+      <a href="https://wa.me/94763572475"
+         class="inline-block px-8 py-3 border-2 border-gray-800 text-gray-800 hover:bg-gray-800 hover:text-white rounded-md font-medium transition">
+         Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- Footer -->
+   <footer class="bg-gray-900 text-gray-400">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+
+      <!-- Brand Info -->
+      <div data-aos="fade-up" data-aos-duration="800">
+        <h3 class="text-white text-xl font-bold mb-6">ZenVesture</h3>
+        <p class="mb-4">
+          Luxury modest fashion designed for the modern woman. Elegant abayas and shawls crafted with care.
+        </p>
+        <div class="flex space-x-4">
+          <a href="https://www.facebook.com/zenvesture" target="_blank" class="text-gray-400 hover:text-white" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/zenvesture" target="_blank" class="text-gray-400 hover:text-white" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.pinterest.com/zenvesture" target="_blank" class="text-gray-400 hover:text-white" aria-label="Pinterest">
+            <i class="fab fa-pinterest"></i>
+          </a>
+          <a href="https://www.youtube.com/@zenvesture" target="_blank" class="text-gray-400 hover:text-white" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop Links -->
+      <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
+        <h4 class="text-white font-medium mb-6">Shop</h4>
+        <ul class="space-y-3">
+          <li><a href="#collections" class="hover:text-white">All Abayas</a></li>
+          <li><a href="#collections" class="hover:text-white">Shawls & Wraps</a></li>
+          <li><a href="#collections" class="hover:text-white">New Arrivals</a></li>
+          <li><a href="#collections" class="hover:text-white">Best Sellers</a></li>
+          <li><a href="#collections" class="hover:text-white">Gift Cards</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+        <h4 class="text-white font-medium mb-6">Customer Service</h4>
+        <ul class="space-y-3">
+          <li><a href="#contact" class="hover:text-white">Contact Us</a></li>
+          <li><a href="#contact" class="hover:text-white">FAQs</a></li>
+          <li><a href="#contact" class="hover:text-white">Shipping Info</a></li>
+          <li><a href="#contact" class="hover:text-white">Size Guide</a></li>
+          <li><a href="#contact" class="hover:text-white">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
+        <h4 class="text-white font-medium mb-6">Contact Info</h4>
+        <address class="not-italic">
+          <p class="mb-3">
+            31/91 Avissawella Road,<br>
+            Wellampitiya<br>
+            Colombo 03<br>
+            Sri Lanka
+          </p>
+          <p class="mb-3">
+            <a href="tel:+94763572475" class="hover:text-white">+94 763 572 475</a>
+          </p>
+          <p>
+            <a href="mailto:zenvesture.lk@gmail.com" class="hover:text-white">zenvesture.lk@gmail.com</a>
+          </p>
+        </address>
+      </div>
+      
+    </div>
+  </div>
+
+
+            
+            <!-- Footer Section -->
+<footer class="border-t border-gray-800 pt-8">
+  <div class="text-center text-gray-500 text-sm" data-aos="fade-up">
+    <p>&copy; 2023 ZenVesture. All rights reserved.</p>
+    
+   <div class="flex justify-center space-x-6 mt-4 relative">
+  <!-- Terms of Service -->
+  <div class="group relative">
+    <a href="#" class="hover:text-white transition-colors duration-300">Terms of Service</a>
+    <div class="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 w-80 p-4 bg-white text-sm text-gray-700 shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-50">
+      <strong>Terms & Conditions</strong><br />
+      Welcome to ZenVesture. By accessing or using our website (www.zenvesture.lk), you agree to the following terms.<br /><br />
+      <strong>1. General:</strong> We may update terms anytime. Continued use = acceptance.<br />
+      <strong>2. Products:</strong> Items may slightly differ due to screen settings.<br />
+      <strong>3. Orders:</strong> Full payment required.<br />
+      <strong>4. Delivery:</strong> We dispatch within the mentioned time.<br />
+      <strong>5. No Returns:</strong> No exchange or return once purchased.<br />
+      <strong>6. IP:</strong> No copying content.<br />
+    </div>
+  </div>
+
+  <!-- Privacy Policy -->
+  <div class="group relative">
+    <a href="#" class="hover:text-white transition-colors duration-300">Privacy Policy</a>
+    <div class="absolute bottom-full mb-2 left-1/2 transform -translate-x-1/2 w-80 p-4 bg-white text-sm text-gray-700 shadow-lg rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-50">
+      <strong>Privacy Policy</strong><br />
+      Your data is protected and used only for order processing, customer service, and communication.
+    </div>
+  </div>
+</div>
+
+
+    <p class="mt-6">Payment methods we accept:</p>
+    <div class="flex justify-center space-x-4 mt-2 text-xl text-white">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-paypal"></i>
+    </div>
+
+    <p class="mt-9 text-xs">
+      Developed by <strong><a href="www.facebook.com/mhm-humaidh">Cyber Bro IT Solution</a></strong> © 2025
+    </p>
+  </div>
+</footer>
+
+    
+<script>
+  window.addEventListener('scroll', () => {
+    const threeContainer = document.getElementById('three-container');
+    const hero = document.querySelector('.hero-section');
+    const heroBottom = hero.offsetTop + hero.offsetHeight;
+
+    if (window.scrollY > heroBottom - 100) {
+      threeContainer.classList.remove('opacity-0', 'pointer-events-none');
+      threeContainer.classList.add('opacity-100');
+    }
+  });
+</script>
+
+    <!-- Include AOS -->
+     <!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+  duration: 1000,
+  once: false,  // Animate every time element scrolls into view
+  mirror: true, // Also animate elements when scrolling back up
+});
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+
+  // Global variables
+  let currentSlide = 0;
+  let slides = [];
+  let slideIndicators = [];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // AOS Elements observer
+    const aosElements = document.querySelectorAll('[data-aos]');
+    aosElements.forEach(el => {
+      const animation = el.getAttribute('data-aos');
+      el.classList.add('aos-fade', `aos-${animation}`);
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('aos-animate');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      observer.observe(el);
+    });
+
+    // Mobile menu toggle
+    const menuButton = document.getElementById('mobile-menu-button');
+    const closeButton = document.getElementById('close-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+      });
+    }
+
+    if (closeButton && mobileMenu) {
+      closeButton.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    }
+
+    // Product filtering
+    const mapCategoryToDataAttr = (category) => {
+  const lower = category.toLowerCase()
+  if (lower.includes('abaya')) return 'abayas'
+  if (lower.includes('shawl')) return 'shawls'
+  if (lower.includes('new')) return 'new'
+  if (lower.includes('best')) return 'best'
+  return ''
+}
+
+products.forEach(product => {
+  const categoryKey = mapCategoryToDataAttr(product.category || '')
+  grid.innerHTML += `
+    <div class="product-card group bg-white shadow-sm hover:shadow-lg transition duration-300"
+         data-categories="${categoryKey}" data-aos="fade-up">
+      ...
+  `
+})
+
+
+    // Accordion
+    const accordionButtons = document.querySelectorAll('.accordion-toggle');
+    accordionButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const accordion = this.parentElement;
+        const content = accordion.querySelector('.accordion-content');
+        accordion.classList.toggle('active');
+        content.style.maxHeight = accordion.classList.contains('active') ? content.scrollHeight + 'px' : '0';
+      });
+    });
+
+    // Collections slider
+    slides = document.querySelectorAll('[data-slide]');
+    slideIndicators = document.querySelectorAll('.slide-indicator');
+
+    if (slides.length > 0) {
+      showSlide(currentSlide);
+
+      document.getElementById('next-slide')?.addEventListener('click', () => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      });
+
+      document.getElementById('prev-slide')?.addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      });
+
+      slideIndicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          currentSlide = index;
+          showSlide(currentSlide);
+        });
+      });
+
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }, 8000);
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const formMessage = document.getElementById('form-message');
+        formMessage.className = 'mt-4 px-4 py-3 rounded-sm bg-green-100 text-green-800';
+        formMessage.textContent = 'Your message has been sent successfully!';
+        formMessage.classList.remove('hidden');
+
+        setTimeout(() => contactForm.reset(), 2000);
+        setTimeout(() => formMessage.classList.add('hidden'), 5000);
+      });
+    }
+
+    // Terms modal
+    const termsBtn = document.getElementById('terms-btn');
+    const termsModal = document.getElementById('terms-modal');
+    const closeTerms = document.getElementById('close-terms');
+
+    if (termsBtn && termsModal && closeTerms) {
+      termsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        termsModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+
+      closeTerms.addEventListener('click', () => {
+        termsModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+
+      termsModal.addEventListener('click', (e) => {
+        if (e.target === termsModal) {
+          termsModal.classList.add('hidden');
+          document.body.style.overflow = 'auto';
+        }
+      });
+    }
+
+    // Preloader
+    setTimeout(() => {
+      const preloader = document.getElementById('preloader');
+      preloader.style.opacity = '0';
+      preloader.style.pointerEvents = 'none';
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 500);
+    }, 1500);
+
+    // GSAP Animations
+    gsap.utils.toArray('.floating-element').forEach(element => {
+      gsap.from(element, {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: element,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    gsap.utils.toArray('section').forEach(section => {
+      gsap.from(section, {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    // Three.js
+    initThreeJS();
+  });
+
+  // Show slide
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.style.opacity = i === index ? '1' : '0';
+    });
+    slideIndicators.forEach((indicator, i) => {
+      indicator.classList.toggle('active', i === index);
+      indicator.classList.toggle('bg-gray-400', i !== index);
+      indicator.classList.toggle('bg-gray-800', i === index);
+    });
+  }
+
+  // Init Three.js
+  function initThreeJS() {
+    const container = document.getElementById('three-container');
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 5;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(1, 1, 1);
+
+    scene.add(ambientLight, directionalLight);
+
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(2, 3, 1),
+      new THREE.MeshPhongMaterial({ color: 0xdddddd, shininess: 100 })
+    );
+    scene.add(cube);
+
+    const particlesGeometry = new THREE.BufferGeometry();
+    const particlesCnt = 2000;
+    const posArray = new Float32Array(particlesCnt * 3);
+    const colorArray = new Float32Array(particlesCnt * 3);
+
+    for (let i = 0; i < particlesCnt * 3; i++) {
+      posArray[i] = (Math.random() - 0.5) * 10;
+      colorArray[i] = Math.random();
+    }
+
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+    particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+
+    const particlesMaterial = new THREE.PointsMaterial({
+      size: 0.02,
+      transparent: true,
+      opacity: 0.8,
+      vertexColors: true,
+      blending: THREE.AdditiveBlending
+    });
+
+    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particlesMesh);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.x += 0.005;
+      cube.rotation.y += 0.01;
+      particlesMesh.rotation.y -= 0.001;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  }
+  // Category filter functionality
+const buttons = document.querySelectorAll('.category-btn');
+const productsGrid = document.getElementById('products-grid');
+const products = productsGrid.querySelectorAll('.product-card');
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const category = button.getAttribute('data-category');
+
+    // Update active button styles
+    buttons.forEach(btn => btn.classList.remove('bg-gray-800', 'text-white'));
+    button.classList.add('bg-gray-800', 'text-white');
+
+    // Filter products
+    products.forEach(product => {
+      const categories = product.getAttribute('data-categories').split(' ');
+      if (category === 'all' || categories.includes(category)) {
+        product.style.display = 'block';
+      } else {
+        product.style.display = 'none';
+      }
+    });
+
+    // Animate visible products after filter change
+    animateProducts();
+  });
+});
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll("[data-slide]").forEach((slide) => {
+    const img = slide.querySelector(".slide-left");
+    const content = slide.querySelector(".slide-right");
+
+    gsap.fromTo(
+      img,
+      { x: "-100%", opacity: 0 },
+      {
+        x: "0%",
+        opacity: 1,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: slide,
+          start: "top 80%",
+          end: "bottom top",
+          toggleActions: "play none none reset",
+        },
+      }
+    );
+
+    gsap.fromTo(
+      content,
+      { x: "100%", opacity: 0 },
+      {
+        x: "0%",
+        opacity: 1,
+        duration: 1.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: slide,
+          start: "top 80%",
+          end: "bottom top",
+          toggleActions: "play none none reset",
+        },
+      }
+    );
+  });
+</script>
+<script>
+function sendWhatsAppMessage(event) {
+    event.preventDefault(); // Prevent form from submitting normally
+
+    // Get input values
+    const name = document.getElementById('name').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+
+    // Format WhatsApp message
+    const whatsappMessage = `Hello,%0A%0A*Name:* ${name}%0A*Location:* ${location}%0A*Subject:* ${subject}%0A*Message:* ${message}`;
+
+    // WhatsApp Number
+    const phoneNumber = "94763572475";
+
+    // Open WhatsApp in new tab
+    const url = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+    window.open(url, '_blank');
+}
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<script>
+  AOS.init();
+  AOS.init({
+  once: false, // ensures animation works every scroll
+  duration: 800,
+  easing: 'ease-in-out'
+});
+</script>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      const sectionHeight = section.clientHeight;
+      if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+    // Initialize AOS (Animate On Scroll) library
+  AOS.init();
+  
+  // Alternative scroll animation without AOS
+  document.addEventListener('DOMContentLoaded', function() {
+    const animatedItems = document.querySelectorAll('.animated-item');
+    
+    function checkScroll() {
+      animatedItems.forEach((item, index) => {
+        const itemTop = item.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (itemTop < windowHeight - 100) {
+          setTimeout(() => {
+            item.classList.add('animate');
+          }, index * 100);
+        }
+      });
+    }
+    
+    window.addEventListener('scroll', checkScroll);
+    checkScroll(); // Check on load
+  });
+  
+    // Scroll animation
+    document.addEventListener('DOMContentLoaded', function() {
+        const collectionsSection = document.getElementById('collections');
+        let lastScrollPosition = window.scrollY;
+        
+        // Function to check if element is in viewport
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.bottom >= 0
+            );
+        }
+        
+        // Function to handle scroll animation
+        function handleScrollAnimation() {
+            const currentScrollPosition = window.scrollY;
+            const scrollDirection = currentScrollPosition > lastScrollPosition ? 'down' : 'up';
+            lastScrollPosition = currentScrollPosition;
+            
+            if (isInViewport(collectionsSection)) {
+                collectionsSection.classList.add('animate-in');
+                collectionsSection.classList.add(scrollDirection === 'down' ? 'scroll-down' : 'scroll-up');
+            }
+        }
+        
+        // Initial check on load
+        if (isInViewport(collectionsSection)) {
+            collectionsSection.classList.add('animate-in', 'scroll-down');
+        }
+        
+        // Listen for scroll events
+        window.addEventListener('scroll', handleScrollAnimation);
+        
+        // Slider functionality
+        const slides = document.querySelectorAll('[data-slide]');
+        const indicators = document.querySelectorAll('.slide-indicator');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('opacity-100', i === index);
+                slide.classList.toggle('opacity-0', i !== index);
+            });
+            
+            indicators.forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+                indicator.classList.toggle('bg-gray-300', i !== index);
+                indicator.classList.toggle('bg-rose-500', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        nextButton.addEventListener('click', nextSlide);
+        prevButton.addEventListener('click', prevSlide);
+        
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Auto slide if desired
+        // setInterval(nextSlide, 5000);
+    });
+
+</script>
+<script>
+document.querySelectorAll('.accordion-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const wasOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.accordion').forEach(a => a.classList.remove('open'));
+    // open clicked one if it wasn’t already open
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+window.addEventListener("scroll", () => {
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    if (pageYOffset >= sectionTop - sectionHeight / 3) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("border-b-2", "border-black");
+    if (link.getAttribute("href") === `#${current}`) {
+      link.classList.add("border-b-2", "border-black");
+    }
+  });
+});
+if (images.length === 0) {
+  hero.style.backgroundImage = "url('assets/bg2.png')" // fallback
+  return
+}
+
+
+        // After appending productCard to container
+const viewBtn = productCard.querySelector('.viewDetailsBtn')
+viewBtn.addEventListener('click', () => {
+  const productName = productCard.querySelector('.edit-title').value.trim()
+  const phone = '94763572475'
+  const message = `Hi Zenvesture, Can I get more details about *${productName}*.`
+  const urlMessage = encodeURIComponent(message)
+  const whatsappUrl = `https://wa.me/${phone}?text=${urlMessage}`
+  window.open(whatsappUrl, '_blank')
+})
+
+</Script>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js";
+
+  // Your Supabase credentials
+  const supabaseUrl = "https://pmrhowhgvmneupgvaghc.supabase.co";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtcmhvd2hndm1uZXVwZ3ZhZ2hjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQyODU4MTMsImV4cCI6MjA2OTg2MTgxM30.CUBFOOXgvxMcZG81CEZ0Lcevk9f8aETPxIonW8ynEK8";
+
+  const supabase = createClient(supabaseUrl, supabaseKey);
+
+  async function loadBanner() {
+    const { data, error } = await supabase
+      .from("banner")
+      .select("text")
+      .eq("id", 1)
+      .single();
+
+    if (error) {
+      console.error("Error fetching banner:", error.message);
+      return;
+    }
+
+    if (data && data.text) {
+      // Get marquee element
+      const bannerMarquee = document.getElementById("bannerMarquee");
+
+      // Update all spans inside marquee
+      bannerMarquee.querySelectorAll("span").forEach(span => {
+        span.textContent = data.text;
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", loadBanner);
+  // Fetch products and show
+async function loadProducts() {
+  const { data, error } = await supabase.from('products').select('*').order('created_at', { ascending: false })
+  if (error) {
+    console.error('Error loading products:', error)
+    return
+  }
+
+  const grid = document.getElementById('products-grid')
+  grid.innerHTML = ''
+
+  data.forEach(product => {
+    const div = document.createElement('div')
+    div.className = 'product-card'
+    div.innerHTML = `
+      <img src="${product.image_url}" alt="${product.title}" class="w-full rounded">
+      <h3 class="font-bold mt-2">${product.title}</h3>
+      <p>${product.content}</p>
+      <span class="text-sm text-gray-500">${product.category}</span>
+    `
+    grid.appendChild(div)
+  })
+}
+
+loadProducts()
+
+let allProducts = []
+
+// Fetch products from DB
+async function fetchProducts() {
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    console.error('Error fetching products:', error)
+    return
+  }
+
+  allProducts = data || []
+  renderProducts('all') // Show all by default
+}
+
+// Render products with filter
+function renderProducts(category) {
+  const grid = document.getElementById('products-grid')
+  grid.innerHTML = ''
+
+  const filtered =
+    category === 'all'
+      ? allProducts
+      : allProducts.filter(p => p.category.toLowerCase() === category.toLowerCase())
+
+  filtered.forEach(product => {
+    grid.innerHTML += `
+      <div class="bg-white rounded-lg shadow p-2">
+        <img src="${product.image_url}" class="w-full aspect-square object-cover rounded-md">
+        <h3 class="text-lg font-bold mt-2">${product.title}</h3>
+        <p class="text-sm text-gray-600">${product.content || ''}</p>
+      </div>
+    `
+  })
+}
+
+// Handle button click
+window.loadProducts = function (category) {
+  renderProducts(category)
+}
+
+// Initial load
+fetchProducts()
+
+window.loadProducts = function (category) {
+  // Toggle active class
+  document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'))
+  event.target.classList.add('active')
+
+  renderProducts(category)
+}
+
+</script>
+
+
+</body>
+</html>
